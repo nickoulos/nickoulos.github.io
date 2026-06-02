@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-win-gray: #c0c0c0;
+  --color-win-gray-dark: #808080;
+  --color-win-navy: #000080;
+  --color-win-teal: #008080;
+  --color-win-white: #ffffff;
+  --color-win-black: #000000;
+
+  --font-pixel: "MS Sans Serif", "Pixelated MS Sans Serif", Tahoma, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #2a2620;
+  color: #000;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  /* Pixel cursor; falls back to default if asset missing. */
+  cursor: url("/cursors/pointer.png") 0 0, default;
+  user-select: none;
+  overflow: hidden;
+}
+
+.cursor-busy, .cursor-busy * {
+  cursor: url("/cursors/busy.png") 8 8, wait !important;
+}
+
+/* Win95 beveled raised border (buttons, taskbar items, window frame) */
+.bevel-out {
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+}
+.bevel-in {
+  border: 2px solid;
+  border-color: #000000 #ffffff #ffffff #000000;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf;
+}
+
+/* CRT scanlines + flicker, applied by CrtFrame overlay */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12) 0,
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+@keyframes crt-flicker {
+  0%, 100% { opacity: 0.06; }
+  50% { opacity: 0.10; }
+}
+.crt-flicker {
+  animation: crt-flicker 0.15s steps(2) infinite;
+}
