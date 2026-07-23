@@ -9,7 +9,7 @@ export function ProjectWindow({ project }: { project: Project }) {
     : null;
 
   return (
-    <div className="flex flex-col gap-3 min-w-[300px]">
+    <div className="flex flex-col gap-3 min-w-0 sm:min-w-[300px]">
       <h3 className="m-0 font-bold text-[13px]">{project.title}</h3>
 
       {/* Meta row */}
