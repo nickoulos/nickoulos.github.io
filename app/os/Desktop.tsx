@@ -12,12 +12,14 @@ import { Screensaver } from "../systems/Screensaver";
 import { AchievementPopup } from "./AchievementPopup";
 import { useSecrets } from "../systems/useSecrets";
 import { useSoundSafe } from "../systems/useSound";
+import { useIsMobile } from "../systems/useIsMobile";
 
 export function Desktop() {
   const { state, open } = useWindows();
   const phase = useIdle();
   const { trigger } = useSecrets();
   const { play } = useSoundSafe();
+  const isMobile = useIsMobile();
 
   // Award the "screensaver" secret the first time the saver appears.
   useEffect(() => {
@@ -27,7 +29,13 @@ export function Desktop() {
   return (
     <div className="absolute inset-0 bg-[var(--color-win-teal)] overflow-hidden">
       {/* Desktop icons */}
-      <div className="absolute top-3 left-3 flex flex-col gap-3">
+      <div
+        className={
+          isMobile
+            ? "absolute top-3 left-3 right-3 grid grid-cols-3 gap-4"
+            : "absolute top-3 left-3 flex flex-col gap-3"
+        }
+      >
         {DESKTOP_APPS.map((a) => (
           <DesktopIcon
             key={a.appId}
