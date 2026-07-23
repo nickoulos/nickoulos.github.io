@@ -3,16 +3,26 @@
 import { useWindows } from "./WindowManager";
 import { useSoundSafe } from "../systems/useSound";
 import { useSecrets } from "../systems/useSecrets";
+import { useIsMobile } from "../systems/useIsMobile";
+import { TASKBAR_HEIGHT, TASKBAR_HEIGHT_MOBILE } from "./constants";
 import { DESKTOP_APPS } from "./registry";
 
 export function StartMenu({ onClose }: { onClose: () => void }) {
   const { open } = useWindows();
   const { play } = useSoundSafe();
   const { trigger } = useSecrets();
+  const isMobile = useIsMobile();
+
+  const itemClass = `w-full text-left text-black hover:bg-[#000080] hover:text-white ${
+    isMobile ? "px-3 py-2" : "px-2 py-1"
+  }`;
 
   return (
     <div
-      className="bevel-out absolute bottom-[30px] left-0 w-52 bg-[var(--color-win-gray)] z-[9999] flex"
+      className={`bevel-out absolute left-0 bg-[var(--color-win-gray)] z-[9999] flex ${
+        isMobile ? "w-[70vw] max-w-[280px]" : "w-52"
+      }`}
+      style={{ bottom: isMobile ? TASKBAR_HEIGHT_MOBILE : TASKBAR_HEIGHT }}
       onMouseLeave={onClose}
     >
       <div
@@ -23,7 +33,7 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
         {DESKTOP_APPS.map((a) => (
           <li key={a.appId}>
             <button
-              className="w-full text-left px-2 py-1 text-black hover:bg-[#000080] hover:text-white"
+              className={itemClass}
               onClick={() => { play("open"); open(a.appId, a.label); onClose(); }}
             >
               {a.icon} {a.label}
@@ -32,7 +42,7 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
         ))}
         <li className="border-t border-[var(--color-win-gray-dark)] mt-1 pt-1">
           <button
-            className="w-full text-left px-2 py-1 text-black hover:bg-[#000080] hover:text-white"
+            className={itemClass}
             onClick={() => { trigger("start-credits"); onClose(); }}
           >
             ⓘ Credits
